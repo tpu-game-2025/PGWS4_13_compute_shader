@@ -1,0 +1,11 @@
+#pragma kernel CSMain
+
+RWTexture2D<float4> Result;
+float _TimeValue;
+
+[numthreads(8, 8, 1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    float v = abs(sin(_TimeValue));
+    Result[id.xy] = float4(v, 0, 1 - v, 1);
+}
